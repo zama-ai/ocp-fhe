@@ -179,7 +179,7 @@ export function useDecryptRound(companyAddress: string): UseDecryptRoundResult {
           signer.address,
           startTimeStamp,
           durationDays
-        );
+        ) as Record<string, bigint | boolean | string>;
 
         // // Mock decryption for testing - uncomment for development
         // await new Promise(resolve => setTimeout(resolve, 2000));
