@@ -39,6 +39,17 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
+        <Script
+          id="global-polyfill"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (typeof global === 'undefined') {
+                var global = globalThis;
+              }
+            `,
+          }}
+        />
         <Script src="https://cdn.zama.ai/relayer-sdk-js/0.1.0-9/relayer-sdk-js.umd.cjs" />
       </head>
       <body

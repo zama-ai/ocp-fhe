@@ -229,7 +229,7 @@ export function useDecryptSecurity(
           signer.address,
           startTimeStamp,
           durationDays
-        );
+        ) as Record<string, bigint | boolean | string>;
         // // mock decryption, wait for 2 seconds
         // await new Promise(resolve => setTimeout(resolve, 2000));
         // const result: Record<string, bigint | boolean | string> = {};

@@ -8,13 +8,12 @@ import { PrivateStockActivePosition, IssuePrivateStockParams } from "src/librari
 import { TxHelper, TxType } from "src/libraries/TxHelper.sol";
 import { AccessControl } from "src/libraries/AccessControl.sol";
 import { IPrivateStockFacet } from "src/interfaces/IPrivateStockFacet.sol";
-import { ZamaConfig } from "@fhevm/solidity/config/ZamaConfig.sol";
+import { ZamaEthereumConfig, ZamaConfig } from "@fhevm/solidity/config/ZamaConfig.sol";
 import { Initializable } from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
-contract PrivateStockFacet is IPrivateStockFacet, Initializable {
+contract PrivateStockFacet is ZamaEthereumConfig, IPrivateStockFacet, Initializable {
     function initialize() public initializer {
-        FHE.setCoprocessor(ZamaConfig.getSepoliaConfig());
-        FHE.setDecryptionOracle(ZamaConfig.getSepoliaOracleAddress());
+        FHE.setCoprocessor(ZamaConfig.getEthereumCoprocessorConfig());
     }
 
     function issuePrivateStockInternal(IssuePrivateStockParams calldata params, bytes calldata inputProof) internal {

@@ -1,13 +1,9 @@
 'use client';
-import { useQuery } from '@tanstack/react-query';
-import { usePublicClient } from 'wagmi';
-import { useAccount } from '@/hooks/wagmi-viem-proxy/use-account';
-import {
-  createInstance,
-  initSDK,
-  SepoliaConfig,
-} from '@zama-fhe/relayer-sdk/bundle';
-import { clientToEthersTransport } from '@/lib/wagmi-etheres-adapter';
+import {useQuery} from '@tanstack/react-query';
+import {usePublicClient} from 'wagmi';
+import {useAccount} from '@/hooks/wagmi-viem-proxy/use-account';
+import {createInstance, initSDK, SepoliaConfig,} from '@zama-fhe/relayer-sdk/web';
+import {clientToEthersTransport} from '@/lib/wagmi-etheres-adapter';
 
 const sepoliaChainId = 11155111; // Sepolia testnet chain ID
 
@@ -31,11 +27,10 @@ export function useFhevm() {
 
       const network = clientToEthersTransport(client);
 
-      const instance = await createInstance({
+      return await createInstance({
         ...SepoliaConfig,
         network,
       });
-      return instance;
     },
     enabled: !!address && !!chainId && !!client,
     // do not refresh automatically
